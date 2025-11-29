@@ -11,7 +11,7 @@ public class DdConnection {
     public DdConnection() {
     try {
         Properties props = new Properties();
-      InputStream input = DdConnection.class.getClassLoader().getResourceAsStream("db.properties");
+        InputStream input = DdConnection.class.getClassLoader().getResourceAsStream("db.properties");
 
         props.load(input);
         String url = props.getProperty("db.url");
@@ -27,4 +27,16 @@ public class DdConnection {
 public Connection getConnection() {
         return connection;
 }
+
+    public void closeConnection() {
+        if (connection != null) {
+            try {
+                connection.close();
+                System.out.println("Connexion fermée !");
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
 }
